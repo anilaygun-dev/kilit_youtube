@@ -142,6 +142,9 @@ class Store(ctx: Context) {
     var usageDate: String
         get() = p.getString("usageDate", "") ?: ""
         set(v) { p.edit().putString("usageDate", v).apply() }
+    var dbg: String
+        get() = p.getString("dbg", "") ?: ""
+        set(v) { p.edit().putString("dbg", v).apply() }
     var overrideUntil: Long
         get() = p.getLong("overrideUntil", 0)
         set(v) { p.edit().putLong("overrideUntil", v).apply() }

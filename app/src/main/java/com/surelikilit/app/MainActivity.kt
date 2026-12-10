@@ -201,6 +201,8 @@ class MainActivity : Activity() {
             if (p.size == 3) sb.append("${p[0]}:  ${(p[1].toLongOrNull() ?: 0L) / 60} dk  (Shorts ${(p[2].toLongOrNull() ?: 0L) / 60} dk)\n")
         }
         root.addView(tv(sb.toString(), 14f))
+        root.addView(tv("Teşhis: ${st.dbg}", 12f))
+        root.addView(btn("Yenile") { render() })
         root.addView(btn("Ayarları kapat") { unlocked = false; render() })
     }
 

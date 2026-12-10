@@ -29,6 +29,9 @@ class GuardService : AccessibilityService() {
     private lateinit var st: Store
     private val h = Handler(Looper.getMainLooper())
     private var curPkg = ""
+    private var ev = 0
+    private var tk = 0
+    private var lastEv = ""
     private var overlay: View? = null
     private var warned5 = false
     private var warned1 = false
@@ -56,6 +59,8 @@ class GuardService : AccessibilityService() {
     override fun onAccessibilityEvent(e: AccessibilityEvent?) {
         if (e == null || e.eventType != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return
         val p = e.packageName?.toString() ?: return
+        ev++
+        lastEv = p
         if (p == "com.android.systemui" || p == packageName || p.contains("inputmethod") || p.contains("keyboard")) return
         curPkg = p
         if (overlay != null && !isWatched(p)) removeOverlay()
@@ -119,6 +124,11 @@ class GuardService : AccessibilityService() {
         if (!::st.isInitialized) return
         st.rollover()
         val interactive = (getSystemService(POWER_SERVICE) as PowerManager).isInteractive
+        // Olay kaçsa bile ön plandaki uygulamayı pencereden doğrudan oku.
+        val rp = try { rootInActiveWindow?.packageName?.toString() } catch (e: Exception) { null }
+        if (rp != null && rp != packageName && rp != "com.android.systemui" && !rp.contains("inputmethod") && !rp.contains("keyboard")) curPkg = rp
+        tk++
+        st.dbg = "olay=$ev, tik=$tk, son olay=$lastEv, ön plan=$curPkg, ekran=${if (interactive) "açık" else "kapalı"}, YouTube=${if (isYoutubeNow()) "evet" else "hayır"}"
         if (overlay != null && !isWatched(curPkg)) removeOverlay()
 
         if (interactive && overlay == null && isWatched(curPkg) && isYoutubeNow()) {
