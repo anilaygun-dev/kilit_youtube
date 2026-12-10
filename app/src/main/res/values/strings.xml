@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Süreli Kilit</string>
+    <string name="guard_label">Süreli Kilit Koruma</string>
+    <string name="guard_desc">YouTube\'un açık kaldığı süreyi ölçer ve ebeveynin koyduğu süre dolunca YouTube\'un üstüne kilit ekranı koyar. Ekrandaki başka hiçbir şeyi kaydetmez veya göndermez.</string>
+</resources>
